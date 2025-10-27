@@ -35,24 +35,24 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-gradient-to-br from-gray-50 to-amber-50">
+    <section id="contact" className="py-16 md:py-20 bg-gradient-to-br from-gray-50 to-amber-50 overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
               Let's Connect
             </h2>
             <div className="w-20 h-1 bg-amber-700 mx-auto mb-6"></div>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto px-4">
               Ready to start your transformation journey? Reach out today for a free consultation
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
             {/* Contact Form */}
-            <div className="bg-white rounded-2xl p-8 shadow-xl">
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Send Me a Message</h3>
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl">
+              <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-6">Send Me a Message</h3>
               
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div>
@@ -157,10 +157,10 @@ export default function ContactSection() {
             </div>
 
             {/* Contact Info & Map */}
-            <div className="space-y-8">
+            <div className="space-y-6 md:space-y-8">
               {/* Contact Details */}
-              <div className="bg-white rounded-2xl p-8 shadow-xl">
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
+              <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl">
+                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
                 
                 <div className="space-y-6">
                   <div className="flex items-start">

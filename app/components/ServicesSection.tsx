@@ -1,4 +1,84 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
 export default function ServicesSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!sectionRef.current) return;
+
+    const ctx = gsap.context(() => {
+      // Animate header
+      if (headerRef.current) {
+        gsap.fromTo(headerRef.current, 
+          { opacity: 0, y: 50 },
+          {
+            scrollTrigger: {
+              trigger: headerRef.current,
+              start: 'top 80%',
+              toggleActions: 'play none none none',
+            },
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+          }
+        );
+      }
+
+      // Animate service cards
+      if (gridRef.current) {
+        const cards = gridRef.current.querySelectorAll('.service-card');
+        gsap.fromTo(cards,
+          { opacity: 0, y: 80 },
+          {
+            scrollTrigger: {
+              trigger: gridRef.current,
+              start: 'top 80%',
+              toggleActions: 'play none none none',
+            },
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.15,
+            ease: 'power3.out',
+          }
+        );
+      }
+
+      // Animate CTA section
+      if (ctaRef.current) {
+        gsap.fromTo(ctaRef.current,
+          { opacity: 0, scale: 0.9 },
+          {
+            scrollTrigger: {
+              trigger: ctaRef.current,
+              start: 'top 85%',
+              toggleActions: 'play none none none',
+            },
+            opacity: 1,
+            scale: 1,
+            duration: 0.8,
+            ease: 'back.out(1.7)',
+          }
+        );
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   const services = [
     {
       icon: (
@@ -101,32 +181,32 @@ export default function ServicesSection() {
   ];
 
   return (
-    <section id="services" className="py-20 bg-gradient-to-br from-gray-50 to-amber-50">
+    <section ref={sectionRef} id="services" className="py-16 md:py-20 bg-gradient-to-br from-gray-50 to-amber-50 overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <div ref={headerRef} className="text-center mb-12 md:mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
               How I Can Help You
             </h2>
             <div className="w-20 h-1 bg-amber-700 mx-auto mb-6"></div>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto px-4">
               Personalized coaching services designed to empower you at every stage of your journey
             </p>
           </div>
 
           {/* Services Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+          <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-12">
             {services.map((service, index) => (
               <div
                 key={index}
-                className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100"
+                className="service-card bg-white rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 border border-gray-100"
               >
                 <div className="w-16 h-16 bg-amber-100 rounded-xl flex items-center justify-center text-amber-700 mb-6">
                   {service.icon}
                 </div>
                 
-                <h3 className="text-2xl font-bold text-gray-900 mb-3">
+                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-3">
                   {service.title}
                 </h3>
                 
@@ -158,11 +238,11 @@ export default function ServicesSection() {
           </div>
 
           {/* CTA Section */}
-          <div className="bg-gradient-to-r from-amber-700 to-orange-700 rounded-2xl p-8 md:p-12 text-center text-white shadow-xl">
-            <h3 className="text-3xl md:text-4xl font-bold mb-4">
+          <div className="services-cta bg-gradient-to-r from-amber-700 to-orange-700 rounded-2xl p-6 sm:p-8 md:p-12 text-center text-white shadow-xl">
+            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4">
               Ready to Transform Your Life?
             </h3>
-            <p className="text-xl mb-8 text-amber-100 max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg md:text-xl mb-6 md:mb-8 text-amber-100 max-w-2xl mx-auto px-4">
               Book a free 30-minute consultation to discuss your goals and find the perfect coaching program for you.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

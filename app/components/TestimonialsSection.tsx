@@ -1,4 +1,61 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
 export default function TestimonialsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const ctx = gsap.context(() => {
+      // Animate header
+      gsap.from('.testimonials-header', {
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top 80%',
+        },
+        opacity: 0,
+        y: 50,
+        duration: 0.8,
+        ease: 'power3.out',
+      });
+
+      // Animate testimonial cards
+      gsap.from('.testimonial-card', {
+        scrollTrigger: {
+          trigger: '.testimonials-grid',
+          start: 'top 80%',
+        },
+        opacity: 0,
+        y: 60,
+        duration: 0.6,
+        stagger: 0.12,
+        ease: 'power3.out',
+      });
+
+      // Animate stats
+      gsap.from('.stats-section', {
+        scrollTrigger: {
+          trigger: '.stats-section',
+          start: 'top 85%',
+        },
+        opacity: 0,
+        scale: 0.9,
+        duration: 0.8,
+        ease: 'back.out(1.7)',
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   const testimonials = [
     {
       name: 'Sarah Johnson',
@@ -45,26 +102,26 @@ export default function TestimonialsSection() {
   ];
 
   return (
-    <section id="testimonials" className="py-20 bg-white">
+    <section ref={sectionRef} id="testimonials" className="py-16 md:py-20 bg-white overflow-hidden">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
+          <div className="testimonials-header text-center mb-12 md:mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
               Client Success Stories
             </h2>
             <div className="w-20 h-1 bg-amber-700 mx-auto mb-6"></div>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto px-4">
               Real transformations from people just like you
             </p>
           </div>
 
           {/* Testimonials Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+          <div className="testimonials-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-12">
             {testimonials.map((testimonial, index) => (
               <div
                 key={index}
-                className="bg-gradient-to-br from-gray-50 to-amber-50 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100"
+                className="testimonial-card bg-gradient-to-br from-gray-50 to-amber-50 rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-gray-100"
               >
                 {/* Stars */}
                 <div className="flex mb-4">
@@ -81,7 +138,7 @@ export default function TestimonialsSection() {
                 </div>
 
                 {/* Quote */}
-                <p className="text-gray-700 leading-relaxed mb-6 italic">
+                <p className="text-sm md:text-base text-gray-700 leading-relaxed mb-6 italic">
                   "{testimonial.quote}"
                 </p>
 
@@ -100,23 +157,23 @@ export default function TestimonialsSection() {
           </div>
 
           {/* Stats Section */}
-          <div className="bg-gradient-to-r from-amber-700 to-orange-700 rounded-2xl p-8 md:p-12">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center text-white">
+          <div className="stats-section bg-gradient-to-r from-amber-700 to-orange-700 rounded-2xl p-6 sm:p-8 md:p-12">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center text-white">
               <div>
-                <div className="text-5xl font-bold mb-2">500+</div>
-                <div className="text-amber-100">Happy Clients</div>
+                <div className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2">500+</div>
+                <div className="text-sm md:text-base text-amber-100">Happy Clients</div>
               </div>
               <div>
-                <div className="text-5xl font-bold mb-2">15+</div>
-                <div className="text-amber-100">Years Experience</div>
+                <div className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2">15+</div>
+                <div className="text-sm md:text-base text-amber-100">Years Experience</div>
               </div>
               <div>
-                <div className="text-5xl font-bold mb-2">98%</div>
-                <div className="text-amber-100">Success Rate</div>
+                <div className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2">98%</div>
+                <div className="text-sm md:text-base text-amber-100">Success Rate</div>
               </div>
               <div>
-                <div className="text-5xl font-bold mb-2">1000+</div>
-                <div className="text-amber-100">Sessions Delivered</div>
+                <div className="text-3xl sm:text-4xl md:text-5xl font-bold mb-2">1000+</div>
+                <div className="text-sm md:text-base text-amber-100">Sessions Delivered</div>
               </div>
             </div>
           </div>
